@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Хаб стримов Дена</title>
+  <meta
+    name="description"
+    content="Стрим-хаб: стримы, команда, график, вход, профиль и быстрые ссылки."
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-theme="dark">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+  <div class="mouse-glow" id="mouseGlow"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">
+        <img src="images/logo.jpg" class="logo-icon">
+        <span class="logo-text">ХАБ СТРИМОВ</span>
+      </a>
+
+      <nav class="nav" id="topNav">
+        <a href="#home" class="nav-link active">Главная</a>
+        <a href="#work" class="nav-link">Работа</a>
+        <a href="#streams" class="nav-link">Стримы</a>
+        <a href="#player" class="nav-link">Плеер</a>
+        <a href="#team" class="nav-link">Команда</a>
+        <a href="#schedule" class="nav-link">График</a>
+        <a href="#profile" class="nav-link">Профиль</a>
+        <a href="#login" class="nav-link">Вход</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="btn btn-ghost" type="button">
+          Сменить стиль
+        </button>
+        <button id="openLoginTop" class="btn btn-primary" type="button">
+          Login
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="kicker">ПЛАТФОРМА СТРИМА</p>
+          <h1 class="rgb-title">ХАБ СТРИМОВ ДЕНА</h1>
+          <p class="hero-text">
+            Все стримы, команда, график, вход и профиль в одном месте для удобства
+            зрителей и развития канала.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#streams" class="btn btn-primary">Открыть стримы</a>
+            <a href="#player" class="btn btn-secondary">Открыть плеер</a>
+          </div>
+
+          <div class="live-pill">
+            <span class="live-dot" id="liveDot"></span>
+            <span id="liveStatusText">Статус: сейчас офлайн</span>
+          </div>
+
+          <div class="countdown-box glass">
+            <p class="countdown-label">До следующего стрима:</p>
+            <div class="countdown-timer">
+              <div class="time-box">
+                <span id="days">00</span>
+                <small>дней</small>
+              </div>
+              <div class="time-box">
+                <span id="hours">00</span>
+                <small>часов</small>
+              </div>
+              <div class="time-box">
+                <span id="minutes">00</span>
+                <small>минут</small>
+              </div>
+              <div class="time-box">
+                <span id="seconds">00</span>
+                <small>секунд</small>
+              </div>
+            </div>
+            <p class="next-stream-text" id="nextStreamText">Следующий стрим: загрузка...</p>
+          </div>
+        </div>
+
+        <div class="hero-panel glass reveal delay-1">
+          <div class="panel-header">
+            <h3>Быстрый доступ</h3>
+            <span class="mini-badge">PRO</span>
+          </div>
+
+          <div class="quick-links">
+            <a
+              class="quick-link glow-hover"
+              id="liveWatchBtn"
+              href="https://www.youtube.com/@den4ik_den44ik/live"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              🔴 Смотреть стрим
+            </a>
+
+            <a
+              class="quick-link glow-hover"
+              href="https://t.me/den4ik_den44ik_official"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              💬 Telegram
+            </a>
+
+            <a class="quick-link glow-hover" href="#profile">
+              👤 Профиль
+            </a>
+
+            <a class="quick-link glow-hover" href="#schedule">
+              📅 График
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">РАБОТА</p>
+            <h2 class="section-title">Что делается для канала</h2>
+          </div>
+          <p class="section-subtitle">
+            Модерация, идеи для стримов, оформление и поддержка сайта.
+          </p>
+        </div>
+
+        <div class="work-grid">
+          <article class="work-card glass reveal">
+            <div class="work-icon">🛡️</div>
+            <h3>Модерация</h3>
+            <p>Контроль чата, порядок на стримах, помощь зрителям и актив во время эфира.</p>
+          </article>
+
+          <article class="work-card glass reveal delay-1">
+            <div class="work-icon">🎯</div>
+            <h3>Идеи для стримов</h3>
+            <p>Мини-игры, дуэли, правила, тексты для чата и улучшение подачи.</p>
+          </article>
+
+          <article class="work-card glass reveal delay-2">
+            <div class="work-icon">💻</div>
+            <h3>Сайт и оформление</h3>
+            <p>Разработка и поддержка сайта, дизайн, юзабилити и визуальный стиль.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="streams">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">СТРИМЫ</p>
+            <h2 class="section-title">Все стримы и ссылки</h2>
+          </div>
+          <p class="section-subtitle">
+            Список всех стримов, быстрый доступ к просмотру и поиск по архиву.
+          </p>
+        </div>
+
+        <div class="toolbar reveal delay-1">
+          <input
+            id="searchInput"
+            class="search-input"
+            type="text"
+            placeholder="Поиск по стримам..."
+          />
+          <button id="sortBtn" class="btn btn-secondary" type="button">
+            Сначала новые
+          </button>
+        </div>
+
+        <div class="streams-grid" id="streamsContainer"></div>
+      </div>
+    </section>
+
+    <section class="section" id="player">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">ПЛЕЕР</p>
+            <h2 class="section-title">Встроенный стрим</h2>
+          </div>
+          <p class="section-subtitle">
+            Прямой переход и просмотр стрима прямо на сайте.
+          </p>
+        </div>
+
+        <div class="player-wrap glass reveal delay-1">
+          <div class="player-badge">LIVE PLAYER</div>
+          <div class="youtube-frame-box">
+            <iframe
+              id="liveFrame"
+              src="https://www.youtube.com/embed/live_stream?channel=UC6rE94fMdAYWsNFAz5cUp1g"
+              title="YouTube live stream player"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <p class="player-note">
+            Если стрим не отображается, нажмите на кнопку "Смотреть стрим" выше или
+            обновите страницу.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">КОМАНДА</p>
+            <h2 class="section-title">Команда канала</h2>
+          </div>
+          <p class="section-subtitle">
+            Кто развивает проект и помогает стримам.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card glass reveal">
+            <div class="avatar avatar-primary">С</div>
+            <h3>Саша</h3>
+            <p class="role role-main">Создатель канала</p>
+            <p class="team-text">
+              Основной стример, создатель канала и главный человек проекта.
+            </p>
+          </article>
+
+          <article class="team-card glass reveal delay-1">
+            <div class="avatar avatar-accent">И</div>
+            <h3>Игорь</h3>
+            <p class="role role-accent">Модератор + креатор</p>
+            <p class="team-text">
+              Модератор сообщества и человек, который помогает с идеями, активом,
+              оформлением и развитием сайта/проекта.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="schedule">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">ГРАФИК</p>
+            <h2 class="section-title">План стримов</h2>
+          </div>
+          <p class="section-subtitle">
+            Пример расписания стримов и активностей.
+          </p>
+        </div>
+
+        <div class="table-wrap glass reveal delay-1">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>День</th>
+                <th>Время</th>
+                <th>Формат</th>
+                <th>Статус</th>
+              </tr>
+            </thead>
+            <<tbody>
+        <tr>
+            <td>Понедельник</td>
+            <td>13:00 (МСК)</td>
+            <td>Прямой эфир</td>
+            <td><span class="badge badge-green">По графику</span></td>
+        </tr>
+        <tr>
+            <td>Вторник</td>
+            <td>13:00 (МСК)</td>
+            <td>Прямой эфир</td>
+            <td><span class="badge badge-green">По графику</span></td>
+        </tr>
+        <tr>
+                <td>Среда</td>
+                <td>13:00 (МСК)</td>
+                <td>Прямой эфир</td>
+                <td><span class="badge badge-green">По графику</span></td>
+            </tr>
+            <tr>
+                <td>Четверг</td>
+                <td>13:00 (МСК)</td>
+                <td>Прямой эфир</td>
+                <td><span class="badge badge-green">По графику</span></td>
+            </tr>
+            <tr>
+                    <td>Пятница</td>
+                    <td>13:00 (МСК)</td>
+                    <td>Прямой эфир</td>
+                    <td><span class="badge badge-pink">Главный стрим</span></td>
+                </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="profile">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">ПРОФИЛЬ</p>
+            <h2 class="section-title">Управление аккаунтом</h2>
+          </div>
+          <p class="section-subtitle">
+            Имя, аватар, пароль и быстрое переключение между локальными аккаунтами.
+          </p>
+        </div>
+
+        <div class="profile-grid">
+          <div class="profile-card glass reveal">
+            <div class="profile-top">
+              <img
+                id="profileAvatar"
+                class="profile-avatar"
+                src="https://via.placeholder.com/140x140.png?text=USER"
+              />
+              <div class="profile-main-info">
+                <h3 id="profileDisplayName">Гость</h3>
+                <p id="profileRoleText" class="profile-role">Пользователь сайта</p>
+                <p id="profileStatusText" class="profile-muted">Вход не выполнен</p>
+              </div>
+            </div>
+
+            <div class="profile-actions">
+              <label class="file-btn">
+                Загрузить фото
+                <input type="file" id="avatarInput" accept="image/*" />
+              </label>
+              <button class="btn btn-ghost" id="resetAvatarBtn" type="button">
+                Сбросить фото
+              </button>
+            </div>
+          </div>
+
+          <div class="profile-card glass reveal delay-1">
+            <h3 class="profile-card-title">Изменить профиль</h3>
+
+            <form id="profileForm" class="settings-form">
+              <label>
+                <span>Новое имя</span>
+                <input type="text" id="profileNameInput" placeholder="Введите имя" />
+              </label>
+
+              <label>
+                <span>Роль</span>
+                <select id="profileRoleSelect">
+                  <option value="Пользователь сайта">Пользователь сайта</option>
+                  <option value="Модератор">Модератор</option>
+                  <option value="Креатор">Креатор</option>
+                  <option value="Модератор + креатор">Модератор + креатор</option>
+                </select>
+              </label>
+
+              <button class="btn btn-primary" type="submit">Сохранить профиль</button>
+            </form>
+
+            <div id="profileMessage" class="settings-message"></div>
+          </div>
+
+          <div class="profile-card glass reveal delay-2">
+            <h3 class="profile-card-title">Смена пароля</h3>
+
+            <form id="passwordForm" class="settings-form">
+              <label>
+                <span>Текущий пароль</span>
+                <input type="password" id="oldPasswordInput" placeholder="Текущий пароль" />
+              </label>
+
+              <label>
+                <span>Новый пароль</span>
+                <input type="password" id="newPasswordInput" placeholder="Новый пароль" />
+              </label>
+
+              <button class="btn btn-secondary" type="submit">Изменить пароль</button>
+            </form>
+
+            <div id="passwordMessage" class="settings-message"></div>
+          </div>
+
+          <div class="profile-card glass reveal delay-2">
+            <h3 class="profile-card-title">Смена аккаунта</h3>
+
+            <div class="account-switcher">
+              <select id="accountSwitcher"></select>
+              <button class="btn btn-primary" id="switchAccountBtn" type="button">
+                Переключить
+              </button>
+            </div>
+
+            <p class="profile-muted">
+              Здесь переключаются локальные аккаунты, сохранённые в браузере.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="login">
+      <div class="container">
+        <div class="login-panel glass reveal">
+          <div>
+            <p class="kicker">ВХОД</p>
+            <h2 class="section-title">Вход в систему</h2>
+            <p class="section-subtitle">
+              Локальный вход для сайта. Вход сохраняется после обновления страницы.
+            </p>
+          </div>
+
+          <div class="login-actions">
+            <div id="authInfo" class="auth-info">Не выполнен вход</div>
+            <button id="openLoginBottom" class="btn btn-primary" type="button">
+              Открыть login
+            </button>
+            <button id="logoutBtn" class="btn btn-ghost" type="button">
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="back-to-top" id="backToTop" type="button">↑</button>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Хаб стримов Дена</p>
+      <p>Сделано для стрим-сообщества</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="loginModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+
+    <div class="modal-card glass">
+      <button class="modal-close" id="closeLoginBtn" type="button">×</button>
+
+      <p class="kicker">LOGIN</p>
+      <h2 class="modal-title">Вход</h2>
+      <p class="modal-text">Локальный вход через localStorage</p>
+
+      <form id="loginForm" class="login-form">
+        <label>
+          <span>Логин</span>
+          <input type="text" id="username" placeholder="Введите логин" required />
+        </label>
+
+        <label>
+          <span>Пароль</span>
+          <input type="password" id="password" placeholder="Введите пароль" required />
+        </label>
+
+        <button type="submit" class="btn btn-primary full-width">Войти</button>
+      </form>
+
+      <div class="demo-box">
+        Демо-аккаунты:
+        <br />
+        <strong>den / 12345</strong>
+        <br />
+        <strong>v1nx / qwerty</strong>
+      </div>
+
+      <div id="loginMessage" class="login-message"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
